@@ -305,7 +305,7 @@ public final class Pixels {
 
 This makes a picture brighter. The library is 2,560 bytes. It contains no garbage collector and no runtime. You can run and debug the same code on the JVM first, and the result is the same. j2llvm can also compile a complete program: our launcher [jr](https://github.com/jarrunner/jr) has 117 Java files and becomes one file of 281,600 bytes.
 
-The compiler runs on Windows and builds libraries for Windows and Linux, for Intel, AMD and ARM processors. It already runs on Linux in our tests, but that version is not published yet. macOS comes after that.
+The compiler runs on Windows and on Linux. On both it builds libraries for Windows and Linux, for Intel, AMD and ARM processors. macOS comes next.
 
 ### Assembly
 
