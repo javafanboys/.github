@@ -24,7 +24,7 @@ We are Java developers ourselves. We started with Java, we know it well, and we 
 - **Programs that use C, C++ or Rust libraries:** [jextract](#c-c-and-rust-libraries). It generates Java classes for the library.
 - **AI programs:** [qxotic](#ai-models) runs AI models inside your Java program, without Python.
 - **Programs that calculate on the graphics card:** [j2llvm with Direct3D, or TornadoVM](#the-graphics-card).
-- **Desktop and phone apps:** [JavaFX and MobileFX](#desktop-and-phone-apps).
+- **Desktop and phone apps:** [JavaFX](#desktop-and-phone-apps).
 - **One file that you give to your users:** [jr or GraalVM](#shipping-your-program).
 
 We made luvml, luvs, luvtea, jfx2web, ts2jso, j2llvm, j2asm and jr. The other tools are made by other people. All of them are open source.
@@ -401,7 +401,7 @@ var form = vbox().styleClass("form").spacing(8).padding(16).nodes(
 );
 ```
 
-For phones there is [MobileFX](https://github.com/HebiRobotics/mobilefx) by HEBI Robotics. You write one JavaFX app, and it runs on Android and on iPhones. It looks like a normal app on both, and it draws up to 120 frames per second. It is a beta version.
+For phones there is [Gluon Substrate](https://github.com/gluonhq/substrate). It builds a JavaFX app for Android and for iPhones.
 
 ### Shipping your program
 
