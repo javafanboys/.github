@@ -17,6 +17,7 @@ We are Java developers ourselves. We started with Java, we know it well, and we 
 - **Servers:** the JVM, as always.
 - **Web pages and CSS:** [luvml and luvs](#web-pages-and-css). You write HTML and CSS as Java code, and the compiler finds your typing mistakes.
 - **Code that runs in the browser:** [luvtea](#browser-code). Your Java is compiled to JavaScript.
+- **JavaFX screens in the browser:** [jfx2web](#javafx-screens-in-the-browser). JavaFX's components and look, as a normal web page.
 - **Programs that use JavaScript libraries:** [ts2jso](#javascript-libraries). It generates Java classes for a JavaScript library, so you can call it from Java.
 - **Native code, as fast as C:** [j2llvm](#native-code). It compiles Java to a small DLL.
 - **Assembly, for the last bit of speed:** [j2asm](#assembly).
@@ -26,7 +27,7 @@ We are Java developers ourselves. We started with Java, we know it well, and we 
 - **Desktop and phone apps:** [JavaFX and MobileFX](#desktop-and-phone-apps).
 - **One file that you give to your users:** [jr or GraalVM](#shipping-your-program).
 
-We made luvml, luvs, luvtea, ts2jso, j2llvm, j2asm and jr. The other tools are made by other people. All of them are open source.
+We made luvml, luvs, luvtea, jfx2web, ts2jso, j2llvm, j2asm and jr. The other tools are made by other people. All of them are open source.
 
 ## Why it pays to stay with one language
 
@@ -283,6 +284,21 @@ var view = new EditorView(place, DirectEditorProps.create().state(state));
 
 So you can write a program in Java for the desktop and later bring it to the browser, without writing it again.
 
+### JavaFX screens in the browser
+
+**[jfx2web](https://github.com/jfx2web) brings JavaFX's components and look to the browser.** The names, the properties and the bindings are JavaFX's. Each control is normal HTML inside, and TeaVM compiles your Java to JavaScript.
+
+```java
+var name = new TextField();
+var hello = new Button("Say hello");
+hello.disableProperty().bind(name.textProperty().isEmpty());
+hello.setOnAction(e -> greeting.setText("Hello, " + name.getText()));
+```
+
+JavaFX has a demo app, Ensemble, with 136 samples. 128 of them run on [our demo site](https://jfx2web.github.io/ensemble/), each with its source. We changed only their imports and the way they find their files. A small page is 96 KB, compressed.
+
+It is version 0.1 and not on Maven Central yet, and we have tested it only in Chrome. There is no 3D and no FXML. You move your app screen by screen. If you need the same JavaFX application on every platform, look at [WebFX](https://webfx.dev), which inspired us.
+
 ### Native code
 
 [j2llvm](https://github.com/j2native/j2llvm) compiles Java to small native libraries. It uses LLVM, like C and Rust. It works, but it is still an experiment and there is no release yet.
@@ -405,7 +421,7 @@ The rest of your program stays in Java.
 - [guidelines-java](https://github.com/javafanboys/guidelines-java): rules and tips for writing Java with AI assistants. You can give these files to your assistant.
 - [guidelines-coding](https://github.com/javafanboys/guidelines-coding): the same for programming in general.
 
-Our tools are in these organisations: [j2native](https://github.com/j2native) (native code), [luvml](https://github.com/luvml) (web pages, CSS and windows), [teavmfans](https://github.com/teavmfans) (JavaScript libraries), [jarrunner](https://github.com/jarrunner) (shipping programs), [prosefx](https://github.com/prosefx) (text editor) and [littlejlib](https://github.com/littlejlib) (small tools).
+Our tools are in these organisations: [j2native](https://github.com/j2native) (native code), [luvml](https://github.com/luvml) (web pages, CSS and windows), [jfx2web](https://github.com/jfx2web) (JavaFX in the browser), [teavmfans](https://github.com/teavmfans) (JavaScript libraries), [jarrunner](https://github.com/jarrunner) (shipping programs), [prosefx](https://github.com/prosefx) (text editor) and [littlejlib](https://github.com/littlejlib) (small tools).
 
 Did we get something wrong, or do you know a better example? Please open an issue.
 
