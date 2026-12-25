@@ -295,9 +295,9 @@ hello.disableProperty().bind(name.textProperty().isEmpty());
 hello.setOnAction(e -> greeting.setText("Hello, " + name.getText()));
 ```
 
-JavaFX has a demo app, Ensemble, with 136 samples. 128 of them run on [our demo site](https://jfx2web.github.io/ensemble/), each with its source. We changed only their imports and the way they find their files. A hello world with a button is 63 KB, compressed.
+JavaFX has a demo app, Ensemble, with 136 samples. 128 of them run on [our demo site](https://jfx2web.github.io/ensemble/), each with its source. Their sources are JavaFX's own, with no line changed. A hello world with a button is 74 KB, compressed.
 
-It is version 0.1 and not on Maven Central yet, and we have tested it only in Chrome. There is no 3D and no FXML. You move your app screen by screen. If you need the same JavaFX application on every platform, look at [WebFX](https://webfx.dev), which inspired us.
+Your app keeps its `javafx.*` imports: in Maven it takes jfx2web instead of OpenJFX. It is version 0.1, with snapshots on Maven Central, and we have tested it only in Chrome. There is no 3D and no FXML. You move your app screen by screen. If you need the same JavaFX application on every platform, look at [WebFX](https://webfx.dev), which inspired us.
 
 ### Native code
 
